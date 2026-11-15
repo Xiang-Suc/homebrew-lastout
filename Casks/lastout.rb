@@ -1,6 +1,6 @@
 cask "lastout" do
-  version "0.4.2"
-  sha256 "44df49c282ff924891a8faadae82ee244bc15cffad68daa6ac9d1a0af08cbf7f"
+  version "0.4.3"
+  sha256 "d57582c227fae371fcf1d52b18e36be5b9e1155bb32d0854221ad06f04a65c5f"
 
   url "https://github.com/Xiang-Suc/lastout-releases/releases/download/v#{version}/Lastout-#{version}.zip"
   name "Lastout"
@@ -22,13 +22,17 @@ cask "lastout" do
   uninstall quit: "dev.lastout.app"
 
   zap trash: [
+    "~/.config/lastout",
     "~/Library/Application Support/lastout",
+    "~/Library/Caches/dev.lastout.app",
+    "~/Library/HTTPStorages/dev.lastout.app",
+    "~/Library/HTTPStorages/dev.lastout.app.binarycookies",
     "~/Library/Preferences/dev.lastout.app.plist",
   ]
 
   caveats <<~EOS
     Open Lastout once: it starts the trial and offers Set Up, which records your terminals.
     The shortcuts, `lo search`, `lo save` and `lo mcp` need the app running.
-    `lo setup --uninstall` removes the shell setup.
+    `lo uninstall` removes Lastout and what it made (it runs `brew uninstall --zap` for the app).
   EOS
 end
