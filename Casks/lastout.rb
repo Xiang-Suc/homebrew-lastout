@@ -1,6 +1,6 @@
 cask "lastout" do
-  version "0.4.3"
-  sha256 "d57582c227fae371fcf1d52b18e36be5b9e1155bb32d0854221ad06f04a65c5f"
+  version "0.4.4"
+  sha256 "feb9f963585ccae463cfa4455e9ae5d3ad19ff9924a9dcb61f6616cb90a87eb6"
 
   url "https://github.com/Xiang-Suc/lastout-releases/releases/download/v#{version}/Lastout-#{version}.zip"
   name "Lastout"
